@@ -27,13 +27,17 @@ export default defineNuxtConfig({
             'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover',
         },
         { name: 'theme-color', content: '#000000' },
+        // Priority 11 puts these right after <title>, ahead of the inlined CSS,
+        // alongside the share tags in composables/head.ts.
         {
           name: 'twitter:card',
           content: 'summary_large_image',
+          tagPriority: 11,
         },
         {
           name: 'twitter:site',
           content: '@opepenedition',
+          tagPriority: 11,
         },
       ],
       link: [
