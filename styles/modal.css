@@ -49,8 +49,8 @@ body .dialog {
   }
 
   > .close {
-    width: var(--size-6);
-    height: var(--size-6);
+    width: 1.875rem;
+    height: 1.875rem;
     border-radius: 50%;
     background: var(--fill);
     display: flex;
@@ -61,6 +61,13 @@ body .dialog {
     .icon {
       width: 0.875rem;
       height: 0.875rem;
+    }
+
+    /* Invisible margin around the disc, so it is easy to hit. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.4375rem;
     }
 
     &:--highlight {

@@ -83,6 +83,9 @@
   }
 
   a {
+    /* Padding grows the touch target; the negative margin keeps the layout. */
+    padding: var(--size-3) 0 var(--size-3) var(--size-3);
+    margin: calc(-1 * var(--size-3)) 0;
     color: var(--muted);
     font-size: var(--ui-font-size);
     transition: color var(--speed);

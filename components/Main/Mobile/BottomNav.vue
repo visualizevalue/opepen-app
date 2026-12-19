@@ -64,7 +64,7 @@ a {
 
   span {
     font-family: var(--font-family-brand);
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     letter-spacing: var(--label-letter-spacing);
     text-transform: uppercase;
   }

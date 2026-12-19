@@ -36,7 +36,13 @@ watch(route, () => {
   hidden.value = false
 })
 watchEffect(() => {
-  if (!isScrolling.value || arrivedState.top) return
+  // Back at the top the bar always shows, however the page got there.
+  if (arrivedState.top) {
+    hidden.value = false
+    return
+  }
+
+  if (!isScrolling.value) return
 
   if (directions.bottom && y.value > 50) {
     hidden.value = true

@@ -56,7 +56,6 @@ const previous = computed(() => prevSet(set.id))
   align-items: center;
   gap: var(--size-5);
   user-select: none;
-  margin-top: var(--size-1);
   @mixin ui-font;
 
   .separator {
@@ -67,6 +66,7 @@ const previous = computed(() => prevSet(set.id))
   > * {
     display: flex;
     align-items: center;
+    min-height: 2.75rem;
     color: var(--gray-z-8);
     font-size: var(--font-sm);
     gap: var(--size-2);

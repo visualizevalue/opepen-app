@@ -34,7 +34,11 @@ const items = computed(() => {
 }
 
 a {
-  padding: 0.3125rem var(--size-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: 0 var(--size-3);
   border-radius: 0.4375rem;
   text-align: center;
   font-size: var(--font-sm);

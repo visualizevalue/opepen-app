@@ -45,7 +45,8 @@
   /* Carbon is set uppercase: titles slightly open, small labels wider. */
   --brand-letter-spacing: 0.01em;
   --label-letter-spacing: 0.06em;
-  --label-font-size: 0.6875rem;
+  /* Caption size. Carbon is wide and set in capitals, so no smaller than this. */
+  --label-font-size: 0.75rem;
 
   --line-height-base: 1.35;
   --line-height-sm: 105%;

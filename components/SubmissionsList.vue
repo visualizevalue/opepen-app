@@ -7,7 +7,7 @@
           <Actions class="actions-container">
             <div class="sort-container">
               <span>Sort:</span>
-              <select v-model="sort" class="select">
+              <select v-model="sort" class="select" aria-label="Sort">
                 <option
                   v-for="option in sortOptions"
                   :key="option.value"
@@ -113,44 +113,45 @@ watchEffect(() => {
 })
 </script>
 
-<style scoped>
-:global(header.page-header menu.actions) {
+<style>
+header.page-header menu.actions.actions-container {
   @mixin ui-font;
   font-size: var(--font-sm);
+  display: flex;
   align-items: center;
   justify-content: flex-end;
   white-space: nowrap;
-  flex-wrap: nowrap !important;
+  flex-wrap: nowrap;
   gap: var(--spacer-sm);
 
-  span {
-    color: var(--muted);
+  .sort-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacer-sm);
+    flex-shrink: 0;
+
+    /* The menu names its own value; the word "Sort" only fits on wide screens. */
+    > span {
+      display: none;
+      color: var(--muted);
+
+      @media (--md) {
+        display: inline;
+      }
+    }
   }
 
   /* Sized to its longest option, and never squeezed by the search field. */
   select {
     width: auto;
-    min-width: 8.5rem;
+    min-width: 7.5rem;
     flex-shrink: 0;
-    font-size: var(--font-sm);
   }
 
   .input-group {
-    flex-shrink: 1;
+    flex: 1 1 12rem;
+    min-width: 0;
     width: auto;
   }
-}
-
-:global(.sort-container) {
-  display: flex;
-  align-items: center;
-  gap: var(--spacer-sm);
-  white-space: nowrap;
-}
-
-:global(.actions-container) {
-  display: flex;
-  align-items: center;
-  gap: var(--spacer);
 }
 </style>

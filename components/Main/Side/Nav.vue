@@ -242,7 +242,10 @@ footer {
   gap: var(--size-4);
   align-items: center;
 
+  /* Small glyphs, thumb-sized targets: the padding is cancelled by the margin. */
   a {
+    padding: var(--size-3) var(--size-2);
+    margin: calc(-1 * var(--size-3)) calc(-1 * var(--size-2));
     color: var(--gray-z-5);
     transition: color var(--speed);
 

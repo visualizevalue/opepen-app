@@ -11,6 +11,7 @@
   }
 
   &.small {
+    min-height: 2rem;
     padding: 0.3125rem 0.75rem;
     font-size: var(--font-sm);
 
