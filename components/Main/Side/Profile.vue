@@ -76,12 +76,23 @@ section.profile {
 
 .account-actions {
   display: flex;
+  align-items: baseline;
   gap: var(--size-4);
   padding: 0 var(--size-3);
 
+  /*
+   * One is a link and one is a button. Strip the button's own padding and
+   * type so both sit on the same baseline and start at the same left edge.
+   */
   a,
   button {
+    padding: var(--size-2) 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    font: inherit;
     font-size: var(--font-sm);
+    line-height: var(--ui-line-height);
     color: var(--gray-z-5);
     cursor: pointer;
     transition: color var(--speed);
