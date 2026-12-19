@@ -39,9 +39,13 @@ const options = computed(() => ({
   responsive: true,
   maintainAspectRatio: true,
   animation: false,
+  // Mid-gray slices split by gaps in the page colour: legible on black, and
+  // the slice under the pointer lights up.
   borderWidth: 1,
-  borderColor: borderColor.value,
-  backgroundColor: Z_COLORS.value.grayZ2,
+  borderColor: '#000000',
+  backgroundColor: '#48484a',
+  hoverBackgroundColor: '#ffffff',
+  hoverBorderColor: '#000000',
   onHover: props.onHover,
   onClick: props.onClick,
   // plugins: {

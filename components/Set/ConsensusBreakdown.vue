@@ -1,5 +1,5 @@
 <template>
-  <SectionTitle>Consensus Breakdown</SectionTitle>
+  <SectionTitle class="breakdown-title">Consensus Breakdown</SectionTitle>
 
   <main v-if="status === 'success'">
     <div @mouseleave="highlightedIndex = -1" class="chart">
@@ -120,12 +120,17 @@ const onHover = (_: null, item: { index: number }[]) => {
 </script>
 
 <style scoped>
+.breakdown-title {
+  margin-top: var(--spacer);
+}
+
 main {
   --chart-size: 7rem;
 
   display: grid;
   gap: var(--size-5);
-  padding: var(--spacer-sm) var(--spacer) var(--spacer);
+  /* Flush with the titles and tables above: no inset of its own. */
+  padding: var(--spacer-sm) 0 0;
   justify-content: flex-start;
 
   @container (min-width: 30rem) {

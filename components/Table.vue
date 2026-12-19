@@ -26,7 +26,7 @@ table {
 
   :slotted(td) {
     white-space: nowrap;
-    padding: 0.4375rem var(--spacer-sm);
+    padding: 0.625rem var(--spacer-sm);
 
     &:first-child {
       padding-left: 0;

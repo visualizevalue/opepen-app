@@ -1,30 +1,32 @@
 <template>
-  <div class="preview" :class="{ cyclable: images.length > 1 }">
-    <Image
-      :image="image"
-      :version="version"
-      class="appear"
-      auto-embed
-      :aspect-ratio="1"
-      @click="$emit('click', { edition, image })"
-    >
-      <div class="meta">
-        <h1>{{ name }}</h1>
-        <p>{{ tagline }}</p>
-      </div>
-    </Image>
+  <figure class="preview" :class="{ cyclable: images.length > 1 }">
+    <div class="frame">
+      <Image
+        :image="image"
+        :version="version"
+        class="appear"
+        auto-embed
+        :aspect-ratio="1"
+        @click="$emit('click', { edition, image })"
+      />
 
-    <!-- Dynamic sets carry an artwork per token in the edition; step through them. -->
-    <template v-if="images.length > 1">
-      <button class="cycle prev" :aria-label="`Previous ${name}`" @click.stop="step(-1)">
-        <Icon type="chevron-left" />
-      </button>
-      <button class="cycle next" :aria-label="`Next ${name}`" @click.stop="step(1)">
-        <Icon type="chevron-right" />
-      </button>
-      <span class="cycle-count">{{ index + 1 }}/{{ images.length }}</span>
-    </template>
-  </div>
+      <!-- Dynamic sets carry an artwork per token in the edition; step through them. -->
+      <template v-if="images.length > 1">
+        <button class="cycle prev" :aria-label="`Previous ${label}`" @click.stop="step(-1)">
+          <Icon type="chevron-left" />
+        </button>
+        <button class="cycle next" :aria-label="`Next ${label}`" @click.stop="step(1)">
+          <Icon type="chevron-right" />
+        </button>
+      </template>
+    </div>
+
+    <!-- Always on: which edition this is, and what the piece is called. -->
+    <figcaption>
+      <span class="name" :title="label">{{ label }}</span>
+      <span class="edition" :title="tagline">{{ position }}/{{ edition }}</span>
+    </figcaption>
+  </figure>
 </template>
 
 <script setup>
@@ -72,14 +74,23 @@ const version = computed(() =>
 
 const name = computed(() => (data ? data[`edition${edition}Name`] : `Unrevealed`))
 const tagline = computed(() => EDITIONS[edition]?.tagline)
+// Unnamed pieces fall back to the edition itself, so a caption is never blank.
+const label = computed(() => name.value || tagline.value)
+// The token on show within its edition; a print edition is always the first.
+const position = computed(() => (images.value.length > 1 ? index.value + 1 : 1))
 </script>
 
 <style scoped>
 .preview {
+  min-width: 0;
+  margin: 0;
+}
+
+.frame {
   position: relative;
 
   > .image {
-    cursor: pointer;
+    cursor: zoom-in;
     border-radius: var(--border-radius);
 
     &.loaded {
@@ -94,57 +105,77 @@ const tagline = computed(() => EDITIONS[edition]?.tagline)
       border-radius: var(--border-radius);
     }
   }
-
-  &:--highlight {
-    > .image :deep(img) {
-      transform: scale(1.15);
-    }
-  }
 }
 
+/*
+ * One line, fixed height: the name on the left, the edition on the right.
+ * The height is a variable so a parent can size the grid to fit a viewport.
+ */
+figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2);
+  height: var(--set-caption-height, 1.75rem);
+  padding-top: var(--size-1);
+  min-width: 0;
+}
+
+.name {
+  @mixin ui-font;
+  font-size: var(--font-sm);
+  color: var(--color);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edition {
+  flex-shrink: 0;
+  font-family: var(--font-family-brand);
+  font-size: var(--label-font-size);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--label-letter-spacing);
+  color: var(--muted);
+}
+
+/*
+ * The visible disc is small so it does not sit on the artwork; the button
+ * around it is a full-height strip, so it is still easy to hit with a thumb.
+ */
 .cycle {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--size-5);
-  height: var(--size-5);
+  width: min(2.75rem, 30%);
   padding: 0;
   border: 0;
-  border-radius: 100%;
-  background: var(--semi);
+  background: none;
   color: var(--color);
   cursor: pointer;
   opacity: 0;
   transition: opacity var(--speed);
 
   &.prev {
-    left: var(--size-1);
+    left: 0;
   }
 
   &.next {
-    right: var(--size-1);
+    right: 0;
   }
 
   .icon {
+    box-sizing: content-box;
     width: var(--size-4);
+    height: var(--size-4);
+    padding: var(--size-0);
+    border-radius: 100%;
+    background: var(--semi);
   }
-}
-
-.cycle-count {
-  position: absolute;
-  bottom: var(--size-1);
-  right: var(--size-1);
-  @mixin ui-font;
-  font-size: var(--font-xs);
-  color: var(--color);
-  background: var(--semi);
-  padding: 0 var(--size-1);
-  opacity: 0;
-  transition: opacity var(--speed);
-  pointer-events: none;
 }
 
 /*
@@ -152,9 +183,8 @@ const tagline = computed(() => EDITIONS[edition]?.tagline)
  * state, so keep them faintly visible there and let the tap do the work.
  */
 @media (hover: hover) {
-  .cyclable:hover .cycle,
-  .cyclable:hover .cycle-count {
-    opacity: 0.55;
+  .cyclable:hover .cycle {
+    opacity: 0.6;
   }
 
   .cyclable .cycle:--highlight {
@@ -163,9 +193,8 @@ const tagline = computed(() => EDITIONS[edition]?.tagline)
 }
 
 @media (hover: none) {
-  .cyclable .cycle,
-  .cyclable .cycle-count {
-    opacity: 0.5;
+  .cyclable .cycle {
+    opacity: 0.45;
   }
 }
 </style>

@@ -101,8 +101,10 @@ useMetaData({
 
 <style scoped>
 /*
- * Full bleed: cancel main's horizontal padding so the rules run to the edges of
- * the content area rather than floating inside it.
+ * Full bleed: cancel main's padding so the rules run to the edges of the
+ * content area rather than floating inside it. The grid starts directly under
+ * the top bar (narrow) or at the top of the window (wide), so there is no
+ * empty band above it.
  */
 .submission {
   display: block;
@@ -110,17 +112,12 @@ useMetaData({
   padding: 0;
   width: calc(100% + var(--main-padding-x) * 2);
   margin-left: calc(-1 * var(--main-padding-x));
-  border-top: var(--border);
+  margin-top: calc(-1 * var(--spacer));
 }
 
-/*
- * Wide, the nav is the sidebar rather than a fixed top bar, so main's top
- * padding is just an empty band above the grid. Pull the grid up into it.
- */
 @media (--lg) {
   .submission {
     margin-top: calc(-1 * var(--main-padding-top));
-    border-top: 0;
   }
 }
 
@@ -166,6 +163,17 @@ useMetaData({
   padding: var(--main-padding-x);
 }
 
+/*
+ * Stacked, the grid is as wide as the page, except in a short, wide window
+ * (a small laptop, a landscape tablet), where full-width tiles would push the
+ * second row below the fold. There the window height caps it: 22rem stands in
+ * for the bars and the set info above the grid.
+ */
+.art-cell > .items {
+  width: min(100%, max(20rem, calc((100dvh - 22rem) * 1.5)));
+  margin-inline: auto;
+}
+
 .deep-dive {
   display: grid;
   gap: var(--spacer);
@@ -192,7 +200,7 @@ useMetaData({
  */
 @container page (min-width: 56rem) {
   .set-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: start;
   }
 
@@ -207,17 +215,54 @@ useMetaData({
     border-left: var(--border);
   }
 
+  /*
+   * The column is exactly as tall as the visible window. The set info takes
+   * what it needs and the artwork gets the rest, so all six editions are in
+   * view at once. Below the sidebar breakpoint the fixed bars take their share.
+   */
   .artwork {
+    --pinned-top: var(--top-nav-height);
+    --pinned-height: calc(100dvh - var(--top-nav-height) - var(--bottom-nav-height));
+
     position: sticky;
-    top: 0;
-    /* Sticky only helps while the column fits; scroll it internally if not. */
-    max-height: 100dvh;
+    top: var(--pinned-top);
+    height: var(--pinned-height);
+    /* Only reached when the window is too short for the minimum below. */
     overflow-y: auto;
     scrollbar-width: none;
+
+    @media (--lg) {
+      --pinned-top: 0px;
+      --pinned-height: 100dvh;
+    }
   }
 
   .artwork::-webkit-scrollbar {
     display: none;
+  }
+
+  .art-cell {
+    flex: 1;
+    min-height: 16rem;
+    container-type: size;
+    display: grid;
+    place-items: center;
+    border-bottom: 0;
+  }
+
+  /*
+   * As wide as the cell, unless two rows of tiles and captions would then be
+   * taller than it: in that case the height sets the width. Two rows are
+   * 2 x tile + 2 x caption + one row gap; three columns are 3 x tile + two
+   * column gaps. Solved for the width that makes the height fit.
+   */
+  .art-cell > .items {
+    width: min(
+      100cqw,
+      calc(
+        150cqh - 3 * var(--set-caption-height) - 1.5 * var(--set-gap-y) + 2 * var(--set-gap-x)
+      )
+    );
   }
 }
 </style>

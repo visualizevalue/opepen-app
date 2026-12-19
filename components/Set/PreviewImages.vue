@@ -35,21 +35,22 @@ const open = ({ edition: ed, image: img }: { edition: EditionType; image?: objec
 </script>
 
 <style scoped>
+/*
+ * The six editions at one size, three across: the whole set reads at a glance
+ * and fits a phone screen and a desktop window without scrolling.
+ */
 .items {
+  --set-gap-x: var(--size-2);
+  --set-gap-y: var(--size-2);
+  --set-caption-height: 1.75rem;
+
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: var(--size-2);
-  grid-auto-flow: dense;
-  aspect-ratio: 1;
+  gap: var(--set-gap-y) var(--set-gap-x);
 
-  > :first-child {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-
-  @media (--md) {
-    gap: var(--size-5);
+  @container (min-width: 30rem) {
+    --set-gap-x: var(--size-4);
+    --set-gap-y: var(--size-3);
   }
 }
 </style>

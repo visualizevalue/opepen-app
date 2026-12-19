@@ -70,27 +70,14 @@
 
       <header class="value-header">
         <SectionTitle>Opt-In Value</SectionTitle>
-        <span
-          class="explainer"
-          @mouseenter="explainMarketValue = true"
-          @mouseleave="explainMarketValue = false"
-        >
-          ?
-        </span>
       </header>
 
       <div class="market-value">
         <p class="stat">
           <span class="line">{{ marketDemand.eth }} ETH</span>
-          <span class="line">{{ marketDemand.usd }} USD</span>
+          <span class="line usd">{{ marketDemand.usd }} USD</span>
         </p>
-
-        <MouseTooltip v-if="explainMarketValue">
-          <p class="market-value-note">
-            Calculated by multiplying the number of opt-ins with the floor price for
-            unrevealed tokens within their respective edition bracket.
-          </p>
-        </MouseTooltip>
+        <p class="note">Opt-ins at the unrevealed floor price of each edition.</p>
       </div>
 
       <SetConsensusBreakdown
@@ -116,7 +103,6 @@ const isSetCreator = computed(
 
 const now = useNow()
 const lastUpdatedStr = ref()
-const explainMarketValue = ref(false)
 watch(now, () => {
   if (!lastUpdated) return
   lastUpdatedStr.value = timeAgo(DateTime.fromSeconds(lastUpdated))
@@ -192,44 +178,42 @@ td:last-child {
   gap: var(--spacer-sm);
 }
 
-/* Title left, the explainer parked at the right edge of the same line. */
+/* A second block inside the same cell: give it air above. */
 .value-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  .explainer {
-    @mixin ui-font;
-    font-size: var(--font-base);
-    line-height: 1;
-    color: var(--gray-z-5);
-    cursor: help;
-    transition: color var(--speed);
-
-    &:hover {
-      color: var(--color);
-    }
-  }
+  margin-top: var(--spacer);
 }
 
 .market-value {
+  display: grid;
+  gap: var(--spacer-sm);
+
   p {
     @mixin ui-font;
   }
 
-  /* Both figures read as one block: same size, same weight, all white. */
+  /* The ETH figure leads; the dollar figure is the same size, one step quieter. */
   .stat {
     display: grid;
     justify-items: start;
-    gap: var(--spacer-xs);
+    gap: var(--size-1);
     font-size: var(--font-xl);
-    line-height: 1;
-    padding-bottom: var(--spacer-sm);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--letter-spacing-sm);
+    line-height: 1.1;
     color: var(--color);
 
     .line {
       white-space: nowrap;
     }
+
+    .usd {
+      color: var(--muted);
+    }
+  }
+
+  .note {
+    font-size: var(--font-sm);
+    color: var(--muted);
   }
 }
 </style>
