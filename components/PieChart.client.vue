@@ -39,13 +39,14 @@ const options = computed(() => ({
   responsive: true,
   maintainAspectRatio: true,
   animation: false,
-  // Mid-gray slices split by gaps in the page colour: legible on black, and
-  // the slice under the pointer lights up.
+  // Gray slices with lighter dividing lines, legible on black. The lines must
+  // not be darker than the fill: a busy set has dozens of slices thinner than
+  // a line, and dark lines would paint that whole stretch of the pie black.
   borderWidth: 1,
-  borderColor: '#000000',
-  backgroundColor: '#48484a',
+  borderColor: '#636366',
+  backgroundColor: '#3a3a3c',
   hoverBackgroundColor: '#ffffff',
-  hoverBorderColor: '#000000',
+  hoverBorderColor: '#636366',
   onHover: props.onHover,
   onClick: props.onClick,
   // plugins: {
