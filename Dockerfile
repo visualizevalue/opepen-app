@@ -5,6 +5,10 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
 ENV NITRO_PRESET=node-server
+# Node sizes its heap from the machine's memory: 2 GB on an 8 GB Docker VM,
+# which the Nitro server build outgrows. Fix the limit so the build does not
+# depend on where it runs.
+ENV NODE_OPTIONS=--max-old-space-size=4096
 RUN pnpm exec nuxi prepare && pnpm build
 
 FROM node:22.23.4-bookworm-slim AS production
